@@ -8,10 +8,13 @@ use rayon::prelude::*;
 const SHADOW_BIAS: f64 = 1e-4;
 const MAX_DEPTH: u32 = 5;
 
+#[allow(dead_code)]
 pub struct RenderOptions {
     pub reflections: bool,
     pub refractions: bool,
     pub textures: bool,
+    pub particles: bool,
+    pub fluids: bool,
 }
 
 impl Default for RenderOptions {
@@ -20,6 +23,8 @@ impl Default for RenderOptions {
             reflections: false,
             refractions: false,
             textures: false,
+            particles: false,
+            fluids: false,
         }
     }
 }

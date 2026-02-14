@@ -9,6 +9,8 @@ use crate::objects::sphere::Sphere;
 use crate::objects::plane::Plane;
 use crate::objects::cube::Cube;
 use crate::objects::cylinder::Cylinder;
+use crate::objects::particles::add_particles;
+use crate::objects::fluid::FluidSlab;
 
 pub fn scene1(aspect_ratio: f64) -> Scene {
     // Scene 1: Single sphere with bright lighting
@@ -85,7 +87,7 @@ pub fn scene2(aspect_ratio: f64) -> Scene {
     }
 }
 
-pub fn scene3(aspect_ratio: f64) -> Scene {
+pub fn scene3(aspect_ratio: f64, particles: bool, fluids: bool) -> Scene {
     // Scene 3: All four objects
     let mut objects = HittableList::new();
 
@@ -120,6 +122,26 @@ pub fn scene3(aspect_ratio: f64) -> Scene {
         plane_mat,
     )));
 
+    // Bonus: particles
+    if particles {
+        add_particles(&mut objects);
+    }
+
+    // Bonus: fluid layer
+    if fluids {
+        let water_mat = Material::new(Color::rgb(0.3, 0.5, 0.8))
+            .with_ambient(0.05)
+            .with_diffuse(0.3)
+            .with_specular(0.9, 128.0)
+            .with_transparency(0.7, 1.33);
+        objects.add(Box::new(FluidSlab::new(
+            -0.3, 0.15,
+            -3.0, 3.0,
+            -5.0, -1.0,
+            water_mat,
+        )));
+    }
+
     let lights = vec![
         PointLight::new(Vec3::new(3.0, 4.0, 2.0), 0.8, Color::rgb(1.0, 1.0, 1.0)),
         PointLight::new(Vec3::new(-2.0, 3.0, 0.0), 0.4, Color::rgb(0.8, 0.9, 1.0)),
@@ -142,7 +164,7 @@ pub fn scene3(aspect_ratio: f64) -> Scene {
     }
 }
 
-pub fn scene4(aspect_ratio: f64) -> Scene {
+pub fn scene4(aspect_ratio: f64, particles: bool, fluids: bool) -> Scene {
     // Scene 4: Same objects as scene 3 but different camera position
     let mut objects = HittableList::new();
 
@@ -173,6 +195,26 @@ pub fn scene4(aspect_ratio: f64) -> Scene {
         Vec3::new(0.0, 1.0, 0.0),
         plane_mat,
     )));
+
+    // Bonus: particles
+    if particles {
+        add_particles(&mut objects);
+    }
+
+    // Bonus: fluid layer
+    if fluids {
+        let water_mat = Material::new(Color::rgb(0.3, 0.5, 0.8))
+            .with_ambient(0.05)
+            .with_diffuse(0.3)
+            .with_specular(0.9, 128.0)
+            .with_transparency(0.7, 1.33);
+        objects.add(Box::new(FluidSlab::new(
+            -0.3, 0.15,
+            -3.0, 3.0,
+            -5.0, -1.0,
+            water_mat,
+        )));
+    }
 
     let lights = vec![
         PointLight::new(Vec3::new(3.0, 4.0, 2.0), 0.8, Color::rgb(1.0, 1.0, 1.0)),

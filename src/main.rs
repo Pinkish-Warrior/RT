@@ -40,6 +40,14 @@ struct Args {
     /// Enable textures
     #[arg(short = 't', long)]
     textures: bool,
+
+    /// Enable particles (scenes 3 & 4)
+    #[arg(short = 'p', long)]
+    particles: bool,
+
+    /// Enable fluids (scenes 3 & 4)
+    #[arg(short = 'l', long)]
+    fluids: bool,
 }
 
 fn main() {
@@ -47,15 +55,16 @@ fn main() {
     let aspect_ratio = args.width as f64 / args.height as f64;
 
     eprintln!(
-        "Rendering scene {} at {}x{} (reflect={}, refract={}, textures={})",
-        args.scene, args.width, args.height, args.reflect, args.refract, args.textures
+        "Rendering scene {} at {}x{} (reflect={}, refract={}, textures={}, particles={}, fluids={})",
+        args.scene, args.width, args.height, args.reflect, args.refract, args.textures,
+        args.particles, args.fluids
     );
 
     let scene = match args.scene {
         1 => scenes::scene1(aspect_ratio),
         2 => scenes::scene2(aspect_ratio),
-        3 => scenes::scene3(aspect_ratio),
-        4 => scenes::scene4(aspect_ratio),
+        3 => scenes::scene3(aspect_ratio, args.particles, args.fluids),
+        4 => scenes::scene4(aspect_ratio, args.particles, args.fluids),
         _ => {
             eprintln!("Invalid scene number: {}. Use 1-4.", args.scene);
             std::process::exit(1);
@@ -66,6 +75,8 @@ fn main() {
         reflections: args.reflect,
         refractions: args.refract,
         textures: args.textures,
+        particles: args.particles,
+        fluids: args.fluids,
     };
 
     let pixels = render::render(&scene, args.width, args.height, &opts);
